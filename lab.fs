@@ -100,39 +100,36 @@
 \ Example usage:
 \   3 cubed .   -> prints 27
 : cubed ( n -- n^3 )
-  \ TODO: fill in the code. One approach:
-  \   dup dup * *
-  \ or  dup dup * swap *   (there are multiple ways)
-  \ Replace what's below with actual code:
-." no solution "
-  cr
+  dup dup * *
 ;
+ 
 
 \ Task 1: Define a word is-less? ( n1 n2 -- )
 \         that compares n1 < n2 using <, and prints
 \         "YES" if true or " no" if false, then a newline.
 \ Example:
-\   1 2 is-less?   -> prints YES
-\   2 1 is-less?   -> prints NO
-: is-less? ( n1 n2 -- )
-." no solution "
+  : is-less? ( n1 n2 -- )
+  < IF
+    ." YES"
+  ELSE
+    ." NO"
+  THEN
   cr
 ;
 
 \ Task 2: Define a word my-negate ( n -- -n )
 \         that leaves -n on the stack, but does NOT print.
 \ Usage:
-\   5 my-negate .  -> prints -5
-\   -3 my-negate . -> prints 3
-: my-negate ( n -- -n )
-." no solution "
-  cr
+  : my-negate ( n -- -n )
+  0 swap -
 ;
 
 \ ----------------------------------------------------------
 \ Task 3: a^2 + b^2
 \ ----------------------------------------------------------
-\   a^2 + b^2
+  : squaresum ( a b -- a^2+b^2 )
+  swap squared swap squared +
+;
 \
 \ We already have a word 'squared' that takes one number and
 \ leaves its square on the stack.
@@ -166,10 +163,8 @@
 \       Takes two numbers a and b from the stack,
 \       sums them, and squares the result, leaving (a+b)^2 on the stack.
 
-: square-of-sum
-\ ( a b -- (a+b)^2 )
-." no solution "
-  cr
+: square-of-sum ( a b -- result )
+  + squared
 ;
 
 \ ----------------------------------------------------------
